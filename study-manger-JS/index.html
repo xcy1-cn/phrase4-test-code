@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <title>博学谷学员信息管理数据</title>
+</head>
+
+<body>
+    <!-- 头部 -->
+    <div class="header">
+        <img src="./image/logo.png" alt="">
+        <div class="title-name">博学谷学员信息管理系统</div>
+    </div>
+    <hr>
+    <!-- 添加栏 -->
+    <form class="row g-3 align-items-center" id="formInfo">
+        <div class="col-auto">
+            <input type="text" class="form-control col-auto" name="sname" placeholder="姓名">
+        </div>
+        <div class="col-auto">
+            <input type="text" class="form-control" name="subject" placeholder="学科">
+        </div>
+        <div class="col-auto">
+            <input type="text" class="form-control" name="sage" placeholder="年龄">
+        </div>
+        <div class="col-auto">
+            <input type="text" class="form-control" name="sgender" placeholder="性别">
+        </div>
+        <div class="col-auto">
+            <input type="text" class="form-control" name="qualifications" placeholder="学历">
+        </div>
+        <div class="col-auto">
+            <button type="button" class="btn btn-success ">添加</button>
+        </div>
+    </form><br>
+    <!-- 表单 -->
+    <table class="table caption-top">
+        <thead class="table-primary text-center">
+            <tr>
+                <th scope="col" class="col-1">序号</th>
+                <th scope="col" class="col-1">姓名</th>
+                <th scope="col" class="col-1">学科</th>
+                <th scope="col" class="col-1">年龄</th>
+                <th scope="col" class="col-1">性别</th>
+                <th scope="col" class="col-1">学历</th>
+                <th scope="col" class="col-sm-3">操作</th>
+            </tr>
+        </thead>
+        <tbody class="text-center align-baseline">
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>
+                    <button type="button" class="btn btn-danger">删除</button>
+                    <button type="button" class="btn btn-primary">编辑</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+
+
+
+    <script src="./js/axios.js"></script>
+    <script src="./js/bootstrap.min.js"></script>
+    <script src="./js/form-serialize.js"></script>
+    <script src="./js/index.js"></script>
+</body>
+
+</html>

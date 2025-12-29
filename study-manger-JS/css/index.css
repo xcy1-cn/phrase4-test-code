@@ -1,0 +1,23 @@
+/* css */
+body{
+    margin: 5px auto;
+    padding: 5px;
+}
+/* 头部 */
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* 头部标题文字内容 */
+.title-name{
+    flex: 1;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bolder;
+}
+
+/* 表单按钮 */
+.btn-danger{
+    margin-right: 10px;
+}
