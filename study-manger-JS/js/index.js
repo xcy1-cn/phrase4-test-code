@@ -2,12 +2,30 @@
 // 1.添加按钮
 const successAdd = document.querySelector('.btn-success')
 
-successAdd.addEventListener('click', function(){
+successAdd.addEventListener('click',async function(){
     //获取表单里的所有数据
     const form = document.querySelector('#formInfo')
     const data = serialize(form, {hash: true, empty: true})
     //表单数据正确显示
     console.log(data);
+
+    //判断表单数据内的内容是否符合标准
+    if(!data.sname || !data.subject || !data.sgender || !data.sage || !data.qualifications){
+        alert('请把内容添加完整再添加')
+        return
+    }
+
+    //添加功能
+    const res = await axios({
+        url: 'http://localhost:3000/result',
+        method: 'post',
+        data
+    })
+    console.log(res.data);
+    //添加完成后将输入框内置空
+    form.reset()
+    //数据添加完成后重新刷新页面
+    render()
 })
 
 //页面渲染
@@ -20,18 +38,20 @@ async function render(){
     console.log(result);
 
     //渲染数据到表单
-    document.querySelector('#form-body').innerHTML= result.map(e => {
-        console.log(e);
-        const {id, sname, subject, sage, qualification, sgender} = e
+    document.querySelector('#form-body').innerHTML= result.map((e, index) => {
+        //每个数据对象内的信息
+        //console.log(e);
+        const {id, sname, subject, sage, qualifications, sgender} = e
 
+        //此位置的第一项id编号还需要进一步更改，以及如何确定删除或更新某一项的信息时的确定方法。
         return `
-            <tr data-id="${id}">
-                <th scope="row" > ${id} </th>
+            <tr data-name="${id}">
+                <th scope="row" > ${index + 1} </th>
                 <td> ${sname} </td> 
                 <td> ${subject} </td> 
                 <td> ${sage} </td> 
                 <td> ${sgender} </td> 
-                <td> ${qualification} </td>
+                <td> ${qualifications} </td>
                 <td>
                 <button type="button" class = "btn btn-danger"> 删除 </button> 
                 <button type = "button"
@@ -43,7 +63,3 @@ async function render(){
 }
 render()
 
-function information(){
-    console.log(' this is a test information');
-}
-information()
