@@ -42,3 +42,8 @@ async function render(){
     }).join('')
 }
 render()
+
+function information(){
+    console.log(' this is a test information');
+}
+information()
