@@ -1,36 +1,16 @@
 {
   "result": [
     {
-      "id": "1",
-      "sname": "张三",
-      "subject": "Java",
-      "sage": "24",
-      "qualifications": "本科",
-      "sgender": "男"
+      "id": "1"
     },
     {
-      "id": "2",
-      "sname": "李四",
-      "subject": "ui",
-      "sage": "20",
-      "qualifications": "大专",
-      "sgender": "女"
+      "id": "2"
     },
     {
-      "id": "3",
-      "sname": "王五",
-      "subject": "前端",
-      "sage": "25",
-      "qualifications": "本科",
-      "sgender": "女"
+      "id": "3"
     },
     {
-      "id": "4",
-      "sname": "赵六",
-      "subject": "产品",
-      "sage": "30",
-      "sgender": "男",
-      "qualifications": "本科"
+      "id": "4"
     },
     {
       "id": "5",

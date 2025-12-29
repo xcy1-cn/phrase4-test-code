@@ -2,15 +2,18 @@
 // 1.添加按钮
 const successAdd = document.querySelector('.btn-success')
 
-successAdd.addEventListener('click',async function(){
+successAdd.addEventListener('click', async function () {
     //获取表单里的所有数据
     const form = document.querySelector('#formInfo')
-    const data = serialize(form, {hash: true, empty: true})
+    const data = serialize(form, {
+        hash: true,
+        empty: true
+    })
     //表单数据正确显示
     console.log(data);
 
     //判断表单数据内的内容是否符合标准
-    if(!data.sname || !data.subject || !data.sgender || !data.sage || !data.qualifications){
+    if (!data.sname || !data.subject || !data.sgender || !data.sage || !data.qualifications) {
         alert('请把内容添加完整再添加')
         return
     }
@@ -29,7 +32,7 @@ successAdd.addEventListener('click',async function(){
 })
 
 //页面渲染
-async function render(){
+async function render() {
     //通过数据接口拿到基础数据
     const res = await axios({
         url: 'http://localhost:3000/result'
@@ -38,14 +41,21 @@ async function render(){
     console.log(result);
 
     //渲染数据到表单
-    document.querySelector('#form-body').innerHTML= result.map((e, index) => {
+    document.querySelector('#form-body').innerHTML = result.map((e, index) => {
         //每个数据对象内的信息
         //console.log(e);
-        const {id, sname, subject, sage, qualifications, sgender} = e
+        const {
+            id,
+            sname,
+            subject,
+            sage,
+            qualifications,
+            sgender
+        } = e
 
         //此位置的第一项id编号还需要进一步更改，以及如何确定删除或更新某一项的信息时的确定方法。
         return `
-            <tr data-name="${id}">
+            <tr data-id="${id}">
                 <th scope="row" > ${index + 1} </th>
                 <td> ${sname} </td> 
                 <td> ${subject} </td> 
@@ -53,13 +63,51 @@ async function render(){
                 <td> ${sgender} </td> 
                 <td> ${qualifications} </td>
                 <td>
-                <button type="button" class = "btn btn-danger"> 删除 </button> 
+                <button type="button" class = "btn btn-danger dele-btn"> 删除 </button> 
                 <button type = "button"
-            class="btn btn-primary"> 编辑 </button> 
+            class="btn btn-primary edit-btn"> 编辑 </button> 
             </td> 
             </tr>
         `
     }).join('')
 }
 render()
+
+//编辑功能
+//先从接口拿取数据，再显示到弹框栏上
+const editModal = new bootstrap.Modal(document.querySelector('.edit-modal'))
+// editModal.show()
+
+document.querySelector('.info-table').addEventListener('click',async (e) => {
+    //点击编辑按钮
+    console.log(e.target.classList);
+    if (!e.target.classList.contains('edit-btn')) {
+        // console.log(1);
+        return
+    }
+    //console.log(e.target.parentNode.parentNode.dataset);
+    
+    //点击编辑按钮后显示弹出栏
+    const {id} = e.target.parentNode.parentNode.dataset
+    // console.log(id);
+    
+    //从服务器里拿到对应的id的数据
+    const res = await axios({
+        url: 'http://localhost:3000/result'
+    })
+    const result = res.data
+    console.log(result);
+    const [obj] = result.filter(e => {
+        console.log(e);
+        return e.id === id
+    })
+    //console.log(obj);
+    
+    Object.keys(obj).forEach(key => {
+        // console.log(key)
+        document.querySelector(`.edit-modal .${key}`).value = obj[key]
+    })
+
+    editModal.show()
+})
 

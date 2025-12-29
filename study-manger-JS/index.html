@@ -38,7 +38,7 @@
         </div>
     </form><br>
     <!-- 表单 -->
-    <table class="table caption-top">
+    <table class="table caption-top info-table">
         <thead class="table-primary text-center">
             <tr>
                 <th scope="col" class="col-1">序号</th>
@@ -66,6 +66,48 @@
         </tbody>
     </table>
 
+    <!-- 编辑表单-弹出框 -->
+    <div class="modal fade edit-modal">
+        <!-- 中间白色区域 -->
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="top">
+                    <span>编辑学生信息</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="form-wrap">
+                    <form class="edit-form">
+                        <input type="hidden" class="id" name="id">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">姓名</label>
+                            <input type="text" class="form-control sname" placeholder="请输入姓名" name="sname">
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">学科</label>
+                            <input type="text" class="form-control subject" placeholder="请输入学科" name="subject">
+                        </div>
+                        <div class="mb-3">
+                            <label for="sage" class="form-label">年龄</label>
+                            <input type="text" class="form-control sage" placeholder="请输入年龄" name="sage">
+                        </div>
+                        <div class="mb-3">
+                            <label for="sgender" class="form-label">性别</label>
+                            <input type="text" class="form-control sgender" placeholder="请输入性别" name="sgender">
+                        </div>
+                        <div class="mb-3">
+                            <label for="qualifications" class="form-label">学历</label>
+                            <input type="text" class="form-control qualifications" placeholder="请输入学历" name="qualifications">
+                        </div>
+                        <hr>
+                        <div class="mb-3 btn-group">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"> 取消 </button>
+                            <button type="button" class="btn btn-primary submit-btn"> 提交 </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
 
 

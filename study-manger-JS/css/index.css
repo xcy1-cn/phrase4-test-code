@@ -21,3 +21,73 @@ body{
 .btn-danger{
     margin-right: 10px;
 }
+
+/* 弹出栏 */
+.modal .top {
+  background-color: #F0F3F7;
+  padding: 15px 0;
+  text-align: center;
+  width: 100%;
+  position: relative;
+  color: #1E2023;
+}
+
+/* 右上角-关闭按钮 */
+.modal .btn-close {
+  font-size: 12px;
+  float: right;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 23px;
+}
+
+/* 表单容器 */
+.form-wrap {
+  box-sizing: border-box;
+  background-color: white;
+  padding: 30px;
+}
+
+.form-wrap .form-label {
+  color: #696F77;
+}
+
+/* 修改输入框默认占位文字
+    webkit内核, firefox18-, firfox19+, 其他
+    */
+.form-wrap input::-webkit-input-placeholder {
+  color: #BFBFBF !important;
+  font-size: 14px;
+}
+
+
+/* 底部按钮组 */
+.btn-group {
+  text-align: right;
+  width: 100%;
+}
+
+/* 破坏bs的按钮弹性布局-改成自己设置大小 */
+.btn-group,
+.btn-group-vertical {
+  display: block;
+}
+
+.btn-group button {
+  width: 80px
+}
+
+.btn-group button:first-of-type {
+  border: 1px solid #E3E3E3;
+  color: #fff;
+  margin-right: 20px;
+}
+
+.alert-success {
+  border-color: transparent;
+}
+
+.toast {
+  border: none;
+}
