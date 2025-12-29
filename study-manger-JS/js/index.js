@@ -38,7 +38,7 @@ async function render() {
         url: 'http://localhost:3000/result'
     })
     const result = res.data
-    console.log(result);
+    //console.log(result);
 
     //渲染数据到表单
     document.querySelector('#form-body').innerHTML = result.map((e, index) => {
@@ -80,7 +80,7 @@ const editModal = new bootstrap.Modal(document.querySelector('.edit-modal'))
 
 document.querySelector('.info-table').addEventListener('click',async (e) => {
     //点击编辑按钮
-    console.log(e.target.classList);
+    //console.log(e.target.classList);
     if (!e.target.classList.contains('edit-btn')) {
         // console.log(1);
         return
@@ -96,12 +96,14 @@ document.querySelector('.info-table').addEventListener('click',async (e) => {
         url: 'http://localhost:3000/result'
     })
     const result = res.data
-    console.log(result);
-    const [obj] = result.filter(e => {
-        console.log(e);
+    // console.log(result);
+    const targetObj = result.filter(e => {
+        // console.log(e);
         return e.id === id
     })
     //console.log(obj);
+    const [obj] = targetObj
+    console.log(obj);
     
     Object.keys(obj).forEach(key => {
         // console.log(key)
@@ -111,3 +113,32 @@ document.querySelector('.info-table').addEventListener('click',async (e) => {
     editModal.show()
 })
 
+//点击了弹出栏里的提交按钮
+//1.将数据提交到数据库；2.清空表单；3.关闭弹出栏
+document.querySelector('.submit-btn').addEventListener('click', async() => {
+    
+    const {sname, subject, sage, qualifications, sgender, id
+    } = serialize(document.querySelector('.edit-form'), {
+        hash: true,
+        empty: true
+    })
+    // console.log(sname);
+    
+    axios({
+        url: `http://localhost:3000/result/${id}`,
+        method: 'put',
+        data:{
+            sage,
+            sgender,
+            sname,
+            subject,
+            qualifications
+        }
+    }).then(res => {
+        //提交后重新渲染页面，关闭弹框
+        render()
+        editModal.hide()
+    }).catch(err => {
+        console.dir(err.response);
+    })
+})
