@@ -2,6 +2,8 @@
 // 1.添加按钮
 const successAdd = document.querySelector('.btn-success')
 
+const addModal = new bootstrap.Modal(document.querySelector('.add-modal'))
+
 successAdd.addEventListener('click', async function () {
     //获取表单里的所有数据
     const form = document.querySelector('#formInfo')
@@ -25,10 +27,16 @@ successAdd.addEventListener('click', async function () {
         data
     })
     console.log(res.data);
-    //添加完成后将输入框内置空
-    form.reset()
-    //数据添加完成后重新刷新页面
-    render()
+    //显示提示
+    addModal.show()
+
+    setTimeout(function () {
+        //添加完成后将输入框内置空
+        form.reset()
+        //数据添加完成后重新刷新页面
+        render()
+        addModal.hide()
+    }, 1500)
 })
 
 //页面渲染
