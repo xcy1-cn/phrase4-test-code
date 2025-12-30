@@ -138,6 +138,12 @@ document.querySelector('.submit-btn').addEventListener('click', async () => {
         hash: true,
         empty: true
     })
+
+    if (!sname || !subject || !sgender || !sage || !qualifications) {
+        alert('请把内容添加完整再添加')
+        return
+    }
+
     // console.log(sname);
 
     axios({
