@@ -1,31 +1,23 @@
 {
   "result": [
     {
-      "id": 1,
-      "sname": "张三",
-      "subject": "Java",
-      "sage": "24",
-      "qualifications": "本科",
-      "sgender": "男"
-    },
-    {
-      "id": 2,
-      "sname": "李四",
-      "subject": "ui",
       "sage": "20",
+      "sgender": "女",
+      "sname": "李四",
+      "subject": "java/c++",
       "qualifications": "大专",
-      "sgender": "女"
+      "id": "2"
     },
     {
-      "id": 3,
+      "sage": "25",
+      "sgender": "女",
       "sname": "王五",
       "subject": "前端",
-      "sage": "25",
-      "qualifications": "本科",
-      "sgender": "女"
+      "qualifications": "博士",
+      "id": "3"
     },
     {
-      "id": 4,
+      "id": "4",
       "sname": "赵六",
       "subject": "产品",
       "sage": "30",
@@ -41,36 +33,12 @@
       "sgender": "女"
     },
     {
-      "sage": "saf",
-      "sgender": "saf",
-      "sname": "asf",
-      "subject": "asf",
-      "qualifications": "graduated",
-      "id": "eb51"
-    },
-    {
-      "id": "58d0",
-      "sname": "asdf",
-      "subject": "sdaf",
-      "sage": "sfsaf",
-      "sgender": "ghg",
-      "qualifications": "lkhj"
-    },
-    {
-      "id": "cf7e",
-      "sname": "asf",
-      "subject": "asdf",
-      "sage": "asdf",
-      "sgender": "asdf",
-      "qualifications": "asdfsf"
-    },
-    {
-      "id": "f91a",
-      "sname": "saf",
-      "subject": "saf",
-      "sage": "saf",
-      "sgender": "saf",
-      "qualifications": "sfa"
+      "id": "444a",
+      "sname": "张三",
+      "subject": "c",
+      "sage": "22",
+      "sgender": "男",
+      "qualifications": "院士"
     }
   ]
 }

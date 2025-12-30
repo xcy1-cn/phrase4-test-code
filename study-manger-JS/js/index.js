@@ -142,3 +142,24 @@ document.querySelector('.submit-btn').addEventListener('click', async() => {
         console.dir(err.response);
     })
 })
+
+//删除功能
+document.querySelector('.info-table').addEventListener('click', async function (e) {
+    if (!e.target.classList.contains('dele-btn')) {
+        // console.log(1);
+        return 
+    }
+
+    //获取要删除的目标id
+    const {id} = e.target.parentNode.parentNode.dataset
+    // console.log(id);
+    
+    await axios({
+        url: `http://localhost:3000/result/${id}`,
+        method: 'delete',
+    }).then(res => {
+        render()
+    }).catch(err => {
+        console.dir(err.response.data.message);
+    })
+})
