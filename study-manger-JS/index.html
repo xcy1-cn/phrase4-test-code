@@ -108,8 +108,24 @@
             </div>
         </div>
     </div>
-
-
+    <!-- 删除显示弹框 -->
+    <div class="modal dele-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">删除提示：</h5>
+                    <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
+                </div>
+                <div class="modal-body">
+                    <p>您确定删除该学生信息么</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary dele-cancel" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary dele-confirm">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="./js/axios.js"></script>
     <script src="./js/bootstrap.min.js"></script>
